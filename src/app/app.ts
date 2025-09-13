@@ -1,11 +1,18 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { PessoaComponent } from './pessoa/pessoa.component';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [PessoaComponent],
+  template: `
+    <div class="container">
+      <h1>Cadastro de Pessoa</h1>
+      <app-pessoa></app-pessoa>
+    </div>
+  `,
+  styles: [`
+    .container { max-width: 880px; margin: 24px auto; padding: 12px; }
+  `]
 })
-export class App {
-  protected readonly title = signal('pessoa-client');
-}
+export class App {}
